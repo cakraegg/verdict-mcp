@@ -36,10 +36,28 @@ describe("verdict-mcp landing + discovery", () => {
     assert.ok(html.includes("Token Verdict v2"));
   });
 
-  it("GET /health → 200 {status:ok}", async () => {
+  it("GET /health → 200 {status:ok, server, tools:3}", async () => {
     const res = await worker.fetch(req("/health"));
     assert.equal(res.status, 200);
-    assert.deepEqual(await res.json(), { status: "ok" });
+    assert.deepEqual(await res.json(), { status: "ok", server: "verdict-mcp", tools: 3 });
+  });
+
+  it("GET /skill.md → 200, mentions verdict-mcp + tools", async () => {
+    const res = await worker.fetch(req("/skill.md"));
+    assert.equal(res.status, 200);
+    const t = await res.text();
+    assert.ok(t.includes("verdict-mcp"));
+    assert.ok(t.includes("token-safety"));
+    assert.ok(t.includes("wallet-verdict"));
+    assert.ok(t.includes("token-verdict"));
+  });
+
+  it("GET /llms.txt → 200, mentions verdict-mcp", async () => {
+    const res = await worker.fetch(req("/llms.txt"));
+    assert.equal(res.status, 200);
+    const t = await res.text();
+    assert.ok(t.includes("Verdict MCP"));
+    assert.ok(t.includes("token-safety"));
   });
 
   it("GET /.well-known/x402 → 200, 3 resources + 3 accepts", async () => {

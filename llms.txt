@@ -1,0 +1,17 @@
+# Verdict MCP
+
+> One MCP server for three pay-per-call verdict APIs on Base (x402, USDC, no key): token safety, wallet risk, token grade.
+
+## Tools
+
+- token-safety ($0.005/call): safety score 0-100 + flags for one token. Params: token, chain?
+- wallet-verdict ($0.005/call): risk score 0-100 + reasons for one wallet on Base. Params: address
+- token-verdict ($0.02/call): grade A-F + roast + live onchain metrics for one token. Params: tokenAddress, chain?
+
+## Docs
+
+- [Skill](https://verdict-mcp.cakraegg.workers.dev/skill.md)
+- [MCP endpoint](https://verdict-mcp.cakraegg.workers.dev/mcp)
+- [x402 descriptor](https://verdict-mcp.cakraegg.workers.dev/.well-known/x402)
+- [Registry](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.cakraegg%2Fverdict-mcp)
+- [Source](https://github.com/cakraegg/verdict-mcp)
