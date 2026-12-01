@@ -1,0 +1,11 @@
+name = "verdict-mcp"
+main = "worker.js"
+compatibility_date = "2026-11-26"
+
+# Deploy via API (pola terbukti, token Cloudflare sementara):
+#   CF_TOKEN=<token> bash ../deploy-workers.sh verdict-mcp
+# Worker baru: aktifkan subdomain bila belum ada —
+#   POST /accounts/<id>/workers/scripts/verdict-mcp/subdomain {"enabled":true}
+# Lalu verifikasi: GET / + /health + /.well-known/x402 + POST /mcp
+# (initialize, tools/list, tools/call unpaid → 402).
+# Tanpa secrets, tanpa KV, tanpa bindings.
